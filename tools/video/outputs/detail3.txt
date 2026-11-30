@@ -1,0 +1,8 @@
+imon detailed report - https://shop.example.com/ - 8 check(s) with result FAIL or NOT MONITORED, 2026-11-29T08:51:17+00:00 -> 2026-11-29T11:51:17+00:00
+Checks in this window: OK 0.00%  FAIL 75.00%  INCONCLUSIVE 25.00% of 8 checks due (2 NOT MONITORED: imon was not checking)
+TIME                      RESULT         HTTP    LATENCY  ERROR              INTERNET
+2026-11-29T11:41:06+00:00 FAIL            404          -                     UP
+2026-11-29T11:39:34+00:00 FAIL            404          -                     UP
+2026-11-29T11:06:27+00:00 NOT MONITORED     -          -  Not checked: The computer was asleep (sleep or hibernation) -
+2026-11-29T10:06:27+00:00 NOT MONITORED     -          -  Not checked: The computer was asleep (sleep or hibernation) -
+2026-11-29T09:06:27+00:00 FAIL            404          -                     UP

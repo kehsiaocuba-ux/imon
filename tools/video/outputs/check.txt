@@ -1,0 +1,7 @@
+INTERNET: UP (3/3 reference sites reachable)
+  [UP] https://www.google.com - 27.28ms
+  [UP] https://www.cloudflare.com - 27.55ms
+  [UP] https://www.microsoft.com - 30.95ms
+YOUR WEBSITES:
+  [UP] https://www.example.com/ - 28.01ms
+  [DOWN] https://shop.example.com/ - HTTP 404

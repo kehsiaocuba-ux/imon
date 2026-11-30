@@ -1,0 +1,8 @@
+imon: 3 reference site(s), 2 of your website(s), checking every 20s, history -> data
+2026-11-28T10:45:41+00:00 [UP] https://www.google.com - 12.89ms
+2026-11-28T10:45:41+00:00 [UP] https://www.cloudflare.com - 25.57ms
+2026-11-28T10:45:41+00:00 [UP] https://www.microsoft.com - 13.72ms
+2026-11-28T10:45:41+00:00 [UP] https://www.example.com/ - 27.21ms
+2026-11-28T10:45:41+00:00 [DOWN] https://shop.example.com/ - HTTP 404
+2026-11-28T10:46:01+00:00 [UP] https://www.google.com - 34.40ms
+...

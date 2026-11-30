@@ -1,0 +1,18 @@
+imon availability report - Last hour
+window:    2026-11-28T09:48:06+00:00 -> 2026-11-28T10:48:06+00:00
+generated: 2026-11-28T10:48:06+00:00
+
+INTERNET CHECKS: UP 62.50%  DOWN 0.00%  INCONCLUSIVE 37.50% of 8 checks due (3 NOT MONITORED: imon was not checking)
+WEBSITE CHECKS:  OK 31.25%  FAIL 31.25%  INCONCLUSIVE 37.50% of 16 checks due (6 NOT MONITORED: imon was not checking)
+NOT MONITORED: 1m 17s (left out of the times below)
+INTERNET WITHOUT OUTAGES: 100.00%  (0 outage(s), 5 of 5 cycles OK, downtime 0s)
+TIME WITHOUT INCIDENTS: 50.00%  (downtime 1m 8s)
+INCIDENTS / MEASURES WITHOUT INCIDENTS: 1 / 5  (200.0 per 1000 OK measures; 5 failed, 0 inconclusive)
+
+CATEGORY                                 NO-INCIDENT%   DOWNTIME INCIDENTS       OK   FAILED  INCON  INC/1000 OK
+----------------------------------------------------------------------------------------------------------------
+  ref: https://www.google.com                 100.00%         0s         0        5        0      0            -
+  ref: https://www.cloudflare.com             100.00%         0s         0        5        0      0            -
+  ref: https://www.microsoft.com              100.00%         0s         0        5        0      0            -
+https://www.example.com/                      100.00%         0s         0        5        0      0          0.0
+https://shop.example.com/                       0.00%      1m 8s         1        0        5      0          n/a

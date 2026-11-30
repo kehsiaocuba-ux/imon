@@ -1,0 +1,16 @@
+imon detailed report - Internet - 8 check(s), 2026-11-28T09:48:06+00:00 -> 2026-11-28T10:48:06+00:00
+Checks in this window: UP 62.50%  DOWN 0.00%  INCONCLUSIVE 37.50% of 8 checks due (3 NOT MONITORED: imon was not checking)
+Reference site reliability in this window:
+  https://www.google.com                    100.00%       5 checks      0 failed  avg 15.5 ms
+  https://www.cloudflare.com                100.00%       5 checks      0 failed  avg 20.0 ms
+  https://www.microsoft.com                 100.00%       5 checks      0 failed  avg 24.4 ms
+
+TIME                      STATE  REACHABLE  google.com              cloudflare.com          microsoft.com
+2026-11-28T10:47:58+00:00 UP           3/3  OK 10 ms                OK 9 ms                 OK 16 ms
+2026-11-28T10:47:38+00:00 UP           3/3  OK 8 ms                 OK 11 ms                OK 5 ms
+2026-11-28T10:47:21+00:00 NOT MONITORED     Not checked: imon was closed
+2026-11-28T10:47:01+00:00 NOT MONITORED     Not checked: imon was closed
+2026-11-28T10:46:41+00:00 NOT MONITORED     Not checked: imon was closed
+2026-11-28T10:46:21+00:00 UP           3/3  OK 13 ms                OK 7 ms                 OK 10 ms
+2026-11-28T10:46:01+00:00 UP           3/3  OK 34 ms                OK 47 ms                OK 77 ms
+2026-11-28T10:45:41+00:00 UP           3/3  OK 13 ms                OK 26 ms                OK 14 ms

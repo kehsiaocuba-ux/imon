@@ -1,0 +1,16 @@
+imon availability report
+generated: 2026-11-28T10:48:06+00:00
+window:    since 2026-11-28T09:48:06+00:00
+
+INTERNET: UP (3/3 reference sites reachable, 100.00% of 5 cycles)
+STATE   URL                                        UPTIME  CHECKS  INCON     AVG ms INCIDENTS LAST CHECK
+--------------------------------------------------------------------------------------------------------
+UP      https://www.google.com                    100.00%       5      0       15.5         0 2026-11-28T10:47:58+00:00
+UP      https://www.cloudflare.com                100.00%       5      0       20.0         0 2026-11-28T10:47:58+00:00
+UP      https://www.microsoft.com                 100.00%       5      0       24.4         0 2026-11-28T10:47:58+00:00
+
+YOUR WEBSITES: 2  up: 1  down: 1  checks: 10  inconclusive: 0  overall uptime: 50.00%  open incidents: 1
+STATE   URL                                        UPTIME  CHECKS  INCON     AVG ms INCIDENTS LAST CHECK
+--------------------------------------------------------------------------------------------------------
+UP      https://www.example.com/                  100.00%       5      0       20.2         0 2026-11-28T10:47:58+00:00
+DOWN    https://shop.example.com/                   0.00%       5      0          -         1 2026-11-28T10:47:58+00:00

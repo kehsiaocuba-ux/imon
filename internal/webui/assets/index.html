@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>imon - Internet &amp; website monitor</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-32.png">
+<meta name="theme-color" content="#1f6feb">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div id="banner" class="banner tone-4">
+    <div id="bannerTitle" class="banner-title">Loading your history...</div>
+    <div id="bannerDetail" class="banner-detail"></div>
+  </div>
+  <div class="top-actions">
+    <div class="row">
+      <button id="checkAll" type="button">Check all now</button>
+      <button id="speedTest" type="button">Test internet speed</button>
+      <div class="menu-wrap">
+        <button id="menuButton" type="button" aria-haspopup="true" aria-expanded="false">Menu &#9662;</button>
+        <div id="menu" class="menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu="help">Help (F1)</button>
+          <hr>
+          <button type="button" role="menuitem" data-menu="email">Email settings...</button>
+          <button type="button" role="menuitem" data-menu="schedules">Scheduled reports...</button>
+          <button type="button" role="menuitem" data-menu="keep">Keep history... (delete old history automatically)</button>
+          <button type="button" role="menuitem" data-menu="removed">Delete history of removed sites...</button>
+          <hr>
+          <label class="menu-check"><input type="checkbox" id="optNotify"> Notify me when the internet or a website goes down</label>
+          <label class="menu-check"><input type="checkbox" id="optOneCore"> Use only one processor core (recommended for slow computers)</label>
+          <label class="menu-check" id="optAutostartRow" hidden><input type="checkbox" id="optAutostart"> Start imon when Linux starts</label>
+          <hr>
+          <button type="button" role="menuitem" data-menu="about">About imon</button>
+          <button type="button" role="menuitem" data-menu="quit">Stop imon (stop monitoring)</button>
+        </div>
+      </div>
+    </div>
+    <div class="row interval">
+      <label for="intervalN">Check the internet every:</label>
+      <input id="intervalN" type="number" min="1" step="1" value="5" aria-label="Check every (number)">
+      <select id="intervalUnit" aria-label="Unit"></select>
+    </div>
+  </div>
+</header>
+<div id="speed" class="speed"></div>
+
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="websites" class="active">Your websites</button>
+  <button type="button" role="tab" data-tab="reference">Reference sites</button>
+  <button type="button" role="tab" data-tab="reports">Reports</button>
+  <button type="button" role="tab" data-tab="incidents">Incidents</button>
+  <button type="button" role="tab" data-tab="recent">Recent checks</button>
+</nav>
+
+<main>
+  <section id="tab-websites" class="page">
+    <form class="add-row" id="siteForm">
+      <input id="siteUrl" type="text" placeholder="https://www.example.com" autocomplete="off" spellcheck="false" aria-label="Website address">
+      <button type="submit">Add website</button>
+    </form>
+    <div id="siteTable" class="table-wrap"></div>
+    <div id="sitePager" class="pager"></div>
+    <div class="button-row">
+      <button type="button" data-site="check">Check now</button>
+      <button type="button" data-site="change">Change address...</button>
+      <button type="button" data-site="every">Check every...</button>
+      <button type="button" data-site="clear">Clear history...</button>
+      <button type="button" data-site="remove">Remove...</button>
+      <span id="siteHint" class="hint"></span>
+    </div>
+  </section>
+
+  <section id="tab-reference" class="page" hidden>
+    <p class="info">Reference sites are highly available sites used to tell whether your internet connection works.
+      The internet counts as UP when at least one of them answers; while it is DOWN, failed checks of your websites
+      are recorded as inconclusive instead of downtime.</p>
+    <form class="add-row" id="refForm">
+      <input id="refUrl" type="text" placeholder="https://www.example.com (a highly available site)" autocomplete="off" spellcheck="false" aria-label="Reference site address">
+      <button type="submit">Add reference site</button>
+    </form>
+    <div id="refTable" class="table-wrap"></div>
+    <div id="refPager" class="pager"></div>
+    <div class="button-row">
+      <button type="button" data-ref="check">Check reference sites now</button>
+      <button type="button" data-ref="change">Change address...</button>
+      <button type="button" data-ref="clear">Clear history...</button>
+      <button type="button" data-ref="remove">Remove...</button>
+      <span id="refWarn" class="hint warn"></span>
+    </div>
+  </section>
+
+  <section id="tab-reports" class="page" hidden>
+    <div class="period-row">
+      <label>Period: <select id="period"></select></label>
+      <span id="nBox" hidden><input id="periodN" type="number" min="1" value="3" aria-label="Number"> <span id="periodUnit">days</span></span>
+      <span id="rangeBox" hidden><input id="from" type="datetime-local" aria-label="From"> to <input id="to" type="datetime-local" aria-label="To"></span>
+      <span class="spacer"></span>
+      <button type="button" id="emailReport">Email report...</button>
+      <button type="button" id="reportCSV">Save report CSV</button>
+      <button type="button" id="reportPDF">Save report PDF</button>
+      <button type="button" id="reportSchedule">Schedule...</button>
+    </div>
+    <div id="kpi" class="kpi"></div>
+    <div id="reportTable" class="table-wrap short"></div>
+    <div id="reportPager" class="pager"></div>
+    <div class="detail-row">
+      <strong id="detailLabel">Select a row above to see every check of it.</strong>
+      <span class="spacer"></span>
+      <span class="label-inline">Result:</span><div id="result" aria-label="Result"></div>
+      <button type="button" id="detailEmail" disabled>Email...</button>
+      <button type="button" id="detailCSV" disabled>Save as CSV</button>
+      <button type="button" id="detailPDF" disabled>Save as PDF</button>
+      <button type="button" id="detailSchedule" disabled>Schedule...</button>
+    </div>
+    <div id="detailShares" class="shares"></div>
+    <div id="detailTable" class="table-wrap short"></div>
+    <div id="detailPager" class="pager"></div>
+  </section>
+
+  <section id="tab-incidents" class="page" hidden>
+    <div class="text-row">
+      <span id="incidentText"></span>
+      <span class="spacer"></span>
+      <button type="button" id="incidentEmail">Email...</button>
+      <button type="button" id="incidentCSV">Save as CSV</button>
+      <button type="button" id="incidentPDF">Save as PDF</button>
+      <button type="button" id="incidentSchedule">Schedule...</button>
+    </div>
+    <div id="incidentTable" class="table-wrap"></div>
+    <div id="incidentPager" class="pager"></div>
+  </section>
+
+  <section id="tab-recent" class="page" hidden>
+    <div class="period-row filters">
+      <label>Period: <select id="rPeriod"></select></label>
+      <span id="rNBox" hidden><input id="rN" type="number" min="1" value="3" aria-label="Number"> <span id="rUnit">days</span></span>
+      <span id="rRangeBox" hidden><input id="rFrom" type="datetime-local" aria-label="From"> to <input id="rTo" type="datetime-local" aria-label="To"></span>
+      <label>Address: <select id="rUrl"><option value="">All addresses</option></select></label>
+      <span class="label-inline">Result:</span><div id="rResult" aria-label="Result"></div>
+      <label>Error: <select id="rError"><option value="">All errors</option></select></label>
+      <button type="button" id="rReset">Show all</button>
+    </div>
+    <div class="text-row">
+      <span id="recentText"></span>
+      <span class="spacer"></span>
+      <button type="button" id="recentEmail">Email...</button>
+      <button type="button" id="recentCSV">Save as CSV</button>
+      <button type="button" id="recentPDF">Save as PDF</button>
+      <button type="button" id="recentSchedule">Schedule...</button>
+    </div>
+    <div id="recentTable" class="table-wrap"></div>
+    <div id="recentPager" class="pager"></div>
+  </section>
+</main>
+
+<footer class="status">
+  <span id="status">Starting...</span>
+  <span id="dataDir" class="data-dir"></span>
+</footer>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody" class="dialog-body"></div>
+    <div id="modalButtons" class="dialog-buttons"></div>
+  </div>
+</div>
+
+<div id="locked" class="locked" hidden>
+  <div class="dialog">
+    <h2>Open imon from the app launcher</h2>
+    <p>For your privacy, imon only shows your data in the window it opens itself.
+      Click the <strong>imon</strong> icon (in the Linux apps of your launcher, or run <code>imon</code>) to open it.</p>
+  </div>
+</div>
+</body>
+</html>

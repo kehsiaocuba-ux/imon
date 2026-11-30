@@ -1,0 +1,2 @@
+imon: not monitored from 2026-11-28T10:46:21+00:00 to 2026-11-28T10:47:38+00:00: imon was closed
+imon: 3 reference site(s), 2 of your website(s), checking every 20s, history -> data

@@ -1,11 +1,22 @@
-.venv/
-__pycache__/
-.pytest_cache/
-*.egg-info/
+# build output (go run ./tools/release)
 dist/
-build/
+/imon
+/imon.exe
+cmd/*/*.syso
+
+# vendored dependencies are not committed (Go downloads them)
+vendor/
+
+# local data
 *.db
+*.db-journal
 *.sqlite3
 .DS_Store
-snapshot.ctl
+
+# leftovers of the former Python version
+.venv/
 .venv-build/
+__pycache__/
+build/
+*.egg-info/
+.pytest_cache/

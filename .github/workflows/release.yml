@@ -1,0 +1,146 @@
+# Builds the downloads and publishes them as a GitHub release. Runs when a
+# version tag is pushed:
+#
+#     git tag v3.2.0 && git push origin v3.2.0
+#
+# "Run workflow" (workflow_dispatch) builds everything without publishing;
+# the files are then available under the run's "Artifacts".
+#
+# No paid certificates are involved: the Windows files are unsigned (users
+# confirm once in SmartScreen) and the macOS app and command line are ad-hoc
+# signed (users confirm once: right-click > Open, or System Settings >
+# Privacy & Security > Open Anyway).
+#
+# "Sign in with Google / Microsoft / Yahoo" in the email settings needs the
+# application IDs as repository secrets (docs/email-sign-in.md); without
+# them the downloads offer app passwords only.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMON_GOOGLE_CLIENT_ID: ${{ secrets.IMON_GOOGLE_CLIENT_ID }}
+  IMON_GOOGLE_CLIENT_SECRET: ${{ secrets.IMON_GOOGLE_CLIENT_SECRET }}
+  IMON_MICROSOFT_CLIENT_ID: ${{ secrets.IMON_MICROSOFT_CLIENT_ID }}
+  IMON_YAHOO_CLIENT_ID: ${{ secrets.IMON_YAHOO_CLIENT_ID }}
+  IMON_YAHOO_CLIENT_SECRET: ${{ secrets.IMON_YAHOO_CLIENT_SECRET }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+      - run: go test -count=1 ./...
+      - name: Build imon.exe and imon-cli.exe (x64 + ARM64) and the zips
+        run: go run ./tools/release -targets windows
+      - name: Build the installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          $version = (Get-Content dist\VERSION).Trim()
+          & $iscc "/DAppVersion=$version" packaging\windows\imon.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/*.zip
+            dist/*-setup.exe
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+      - run: go test -count=1 ./...
+      - name: Build imon.app (menu bar app, universal, ad-hoc signed) and the command line
+        run: go run ./tools/release -targets macos
+      - name: Check them
+        run: |
+          hdiutil verify dist/imon-*-macos.dmg
+          cd "$RUNNER_TEMP"
+          ditto -x -k "$GITHUB_WORKSPACE"/dist/imon-*-macos-app.zip app
+          lipo -info app/imon.app/Contents/MacOS/imon
+          codesign --verify --deep --verbose=2 app/imon.app
+          app/imon.app/Contents/MacOS/imon version
+          tar xzf "$GITHUB_WORKSPACE"/dist/imon-cli-*-macos.tar.gz
+          lipo -info imon-cli-*/imon-cli
+          codesign --verify --verbose=2 imon-cli-*/imon-cli
+          imon-cli-*/imon-cli version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            dist/*.dmg
+            dist/*-macos-app.zip
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+      - run: go test -count=1 ./...
+      - name: Build the Chromebook / Linux packages (.deb) and archives
+        run: go run ./tools/release -targets linux
+      - name: Check the packages
+        run: |
+          for f in dist/*.deb; do dpkg-deb --info "$f" >/dev/null && dpkg-deb --contents "$f" | grep -q usr/bin/imon; done
+          sudo apt-get install -y ./dist/imon_*_amd64.deb
+          imon version && imon-cli version
+          test -f /usr/share/applications/imon.desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            dist/*.deb
+            dist/*.tar.gz
+            dist/VERSION
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums and release notes
+        run: |
+          cd dist
+          version=$(cat VERSION)
+          rm VERSION
+          sha256sum * > SHA256SUMS.txt
+          sed "s/@VERSION@/$version/g" ../.github/release-notes.md > ../notes.md
+          ls -la
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" dist/* --title "imon ${tag#v}" --notes-file notes.md --draft
+          fi

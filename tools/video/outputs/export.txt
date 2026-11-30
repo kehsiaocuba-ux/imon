@@ -1,0 +1,6 @@
+checked_at,url,kind,result,http_status,latency_ms,error,cycle,until
+2026-11-28T10:45:41+00:00,https://shop.example.com/,user,FAIL,404,13.594,HTTP 404,8b29354af76e42d2867bf4570fdc69ce,
+2026-11-28T10:46:02+00:00,https://shop.example.com/,user,FAIL,404,8.103,HTTP 404,70c54cb41736407c8dfe4a037e1bb838,
+2026-11-28T10:46:21+00:00,https://shop.example.com/,user,FAIL,404,2.468,HTTP 404,1b6fb32b1ff04ba8846b31aa766c3d90,
+2026-11-28T10:47:38+00:00,https://shop.example.com/,user,FAIL,404,2.837,HTTP 404,8944800a6bc44b50b459c9f1d51cd9d2,
+2026-11-28T10:47:58+00:00,https://shop.example.com/,user,FAIL,404,2.092,HTTP 404,1e5d45c22a664c8dae1ef3381c8df69d,

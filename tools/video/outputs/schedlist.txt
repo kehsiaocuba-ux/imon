@@ -1,0 +1,7 @@
+Daily report  [3f9c1a2b7d4e]
+  Every day at 08:00 (from 2026-11-29): the report (every category), yesterday, PDF and CSV - saved in {REPORTS}
+  next: Mon 2026-11-30 08:00, Tue 2026-12-01 08:00, Wed 2026-12-02 08:00
+  last: 2026-11-29 08:55:18 saved {REPORTS}{SEP}imon-report-2026-11-28-to-2026-11-29.pdf, {REPORTS}{SEP}imon-report-2026-11-28-to-2026-11-29.csv
+Failures every 4 hours  [8a1b2c3d4e5f]
+  Every 4 hours from 2026-11-29 08:00: the recent checks (only FAIL or NOT MONITORED), last 3 days, CSV - saved in {REPORTS}
+  next: Sun 2026-11-29 12:00, 16:00, 20:00

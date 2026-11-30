@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test -count=1 ./...
+      - name: Race detector
+        if: runner.os == 'Linux'
+        run: go test -race -count=1 ./...
+      - name: Build the Windows app from every system
+        shell: bash
+        run: GOOS=windows GOARCH=amd64 go build -ldflags "-H windowsgui" -o imon-check.exe ./cmd/imon
+      - name: Check the JavaScript of the Chromebook window
+        if: runner.os == 'Linux'
+        run: node --check internal/webui/assets/app.js
+
+  packages:
+    name: build all downloads
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+      - run: go run ./tools/release
+      - run: ls -la dist && cat dist/SHA256SUMS.txt
+      - name: Check the Chromebook / Linux packages
+        run: for f in dist/*.deb; do dpkg-deb --info "$f"; done
