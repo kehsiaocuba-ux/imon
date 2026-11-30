@@ -34,7 +34,8 @@ func TestCheckURLSuccessAndHTTPError(t *testing.T) {
 	tg := newTarget(t)
 	c := NewChecker(5 * time.Second)
 	ok := c.Check(tg.URL)
-	if !ok.Available || ok.Status != 200 || ok.LatencyMS <= 0 {
+	// A very fast local answer can measure 0 on a coarse clock (Windows counts in ticks of up to 15 ms), so only a negative latency is wrong.
+	if !ok.Available || ok.Status != 200 || ok.LatencyMS < 0 {
 		t.Fatalf("unexpected %+v", ok)
 	}
 	tg.healthy.Store(false)
