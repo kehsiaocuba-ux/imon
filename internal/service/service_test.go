@@ -274,7 +274,8 @@ func TestAuditOfTheMonitoring(t *testing.T) {
 	for i := 0; i < 100 && c.Mon.Cycles() == 0; i++ {
 		time.Sleep(20 * time.Millisecond)
 	}
-	if !c.Store.Audit || c.Mon.LastCycleDuration() <= 0 {
+	// A very fast cycle can last 0 on a coarse clock (Windows), so a cycle that ran is told by Cycles, not by its duration.
+	if !c.Store.Audit || c.Mon.Cycles() == 0 {
 		t.Fatal("not audited")
 	}
 	if a, _ := monitor.BuildAvailability(c.Store, "last-24h", "", "", nil, time.Time{}); a.Every != 120 {
